@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thư Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Định nghĩa biến CSS (Custom Properties) cho màu sắc động */
+      :root {
+        --primary-color: #d13d78;
+        --bg-card: #fcebeb;
+        --bg-body: #f7f3f1;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-body);
+        transition: background-color 0.5s;
+      }
+      .handwriting-font {
+        font-family: "Dancing Script", cursive;
+      }
+      .text-primary {
+        color: var(--primary-color);
+        transition: color 0.5s;
+      }
+      .bg-card {
+        background-color: var(--bg-card);
+        transition: background-color 0.5s;
+      }
+      .shadow-soft {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      /* Style cho các nút chọn người nhận */
+      .recipient-button {
+        transition: transform 0.2s, box-shadow 0.2s;
+        background-color: #ffffff;
+        border: 2px solid var(--primary-color);
+      }
+      .recipient-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(209, 61, 120, 0.4);
+        background-color: #ffe4e4;
+      }
+      .profile-img {
+        object-fit: cover;
+        object-position: 50% 50%;
+      }
+      #card-screen .border-primary\\/50 {
+        border-color: var(--primary-color) !important;
+        opacity: 0.5;
+      }
+
+      /* --- STYLES CHO CÁC ITEM TRANG TRÍ CŨ --- */
+      .decorative-dot {
+        position: absolute;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        opacity: 0.2;
+        transition: background-color 0.5s, opacity 0.5s;
+        z-index: 0;
+      }
+      .decorative-line {
+        position: absolute;
+        background-color: var(--primary-color);
+        opacity: 0.1;
+        transition: background-color 0.5s, opacity 0.5s;
+        z-index: 0;
+      }
+      .decorative-pattern {
+        position: absolute;
+        opacity: 0.05;
+        background-size: 20px 20px;
+        transition: background-image 0.5s, opacity 0.5s;
+        z-index: 0;
+      }
+
+      /* --- HIỆU ỨNG HOẠT HÌNH MỚI (ANIMATION EFFECTS) --- */
+      #animation-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none; /* Không chặn click */
+        z-index: 1; /* Đảm bảo nằm dưới nội dung chính */
+      }
+      .animated-particle {
+        position: absolute;
+        color: var(--primary-color);
+        opacity: 0.7;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      /* Keyframes chung cho Tuyết Rơi/Hoa Rơi (Fall) */
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) translateX(0) rotate(0deg);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(100vh) translateX(20vw) rotate(360deg);
+          opacity: 0.4;
+        }
+      }
+
+      /* Keyframes cho Mưa Rơi (Rain) */
+      @keyframes rain {
+        0% {
+          transform: translateY(-10vh) translateX(0) rotate(0deg);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(100vh) translateX(0) rotate(0deg);
+          opacity: 0.3;
+        }
+      }
+
+      /* Keyframes cho Sao Băng (Star) */
+      @keyframes starfall {
+        0% {
+          transform: translate(0, 0);
+          opacity: 0;
+        }
+        5% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(15vw, 100vh);
+          opacity: 0;
+        }
+      }
+
+      /* Keyframes cho Bong Bóng (Bubble) */
+      @keyframes bubble {
+        0% {
+          transform: translateY(100vh) scale(0.5);
+          opacity: 0.2;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* Keyframes cho Trái tim Rơi và Nhảy múa (Dùng cho Trâm Anh) */
+      @keyframes heartfall_dancing {
+        0% {
+          transform: translateY(-10vh) translateX(0) rotate(0deg);
+          opacity: 0.9;
+        }
+        25% {
+          transform: translateY(25vh) translateX(5vw) rotate(15deg) scale(1.1);
+        }
+        50% {
+          transform: translateY(50vh) translateX(-5vw) rotate(-15deg) scale(0.9);
+        }
+        75% {
+          transform: translateY(75vh) translateX(2vw) rotate(10deg) scale(1.05);
+        }
+        100% {
+          transform: translateY(100vh) translateX(0) rotate(0deg);
+          opacity: 0.4;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Container chính -->
+    <div
+      id="main-container"
+      class="w-full max-w-4xl bg-card rounded-3xl shadow-soft p-6 md:p-12 border-4 border-white relative overflow-hidden"
+    >
+      <!-- HIỆU ỨNG ĐỘNG (Phải nằm trong main-container) -->
+      <div id="animation-container"></div>
+
+      <!-- -------------------- MÀN HÌNH CHỌN NGƯỜI NHẬN -------------------- -->
+      <div id="selection-screen" class="text-center relative z-20">
+        <h1
+          class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider text-primary mb-12"
+        >
+          MỜI QUÝ CÔ CHỌN ĐỐI TƯỢNG TRONG ĐÂY
+        </h1>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          <button
+            onclick="showCard('Chi')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Chị Chi
+          </button>
+          <button
+            onclick="showCard('Minh')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Chị Minh
+          </button>
+          <button
+            onclick="showCard('NgocAnh')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Chị Ngọc Anh
+          </button>
+          <button
+            onclick="showCard('Ngan')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Chị Ngân
+          </button>
+          <button
+            onclick="showCard('Tham')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Thắm
+          </button>
+          <button
+            onclick="showCard('TramAnh')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Trâm Anh
+          </button>
+          <button
+            onclick="showCard('NyNy')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Ny Ny
+          </button>
+          <button
+            onclick="showCard('HongAnh')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Hồng Anh
+          </button>
+          <button
+            onclick="showCard('Thao')"
+            class="recipient-button p-4 rounded-xl font-semibold text-lg text-gray-800"
+          >
+            <span class="text-3xl block mb-2">🎁</span> Chị Thảo
+          </button>
+        </div>
+      </div>
+
+      <!-- -------------------- MÀN HÌNH THƯ CHÚC MỪNG (ẨN BAN ĐẦU) -------------------- -->
+      <div id="card-screen" class="hidden relative z-20">
+        <!-- Các item trang trí cũ/mới -->
+        <div
+          id="dot-top-left"
+          class="decorative-dot w-8 h-8 -top-4 -left-4"
+        ></div>
+        <div
+          id="dot-bottom-right"
+          class="decorative-dot w-10 h-10 -bottom-5 -right-5"
+        ></div>
+        <div
+          id="line-under-header"
+          class="decorative-line w-24 h-1 mx-auto my-4 absolute top-28 left-1/2 -translate-x-1/2"
+        ></div>
+        <div
+          id="pattern-background"
+          class="decorative-pattern inset-0 w-full h-full -z-10"
+        ></div>
+
+        <!-- Nút Quay lại -->
+        <button
+          onclick="showSelection()"
+          class="mb-6 py-2 px-4 rounded-full text-white hover:opacity-80 transition-colors flex items-center shadow-lg"
+          style="background-color: var(--primary-color)"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 mr-1"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          Quay lại
+        </button>
+
+        <!-- HEADER: Tiêu đề lớn 20/10 -->
+        <header class="text-center mb-10">
+          <img
+            id="decorator-header"
+            src=""
+            alt="Hoa văn trang trí"
+            class="mx-auto h-8 mb-4 rotate-12"
+            style="filter: hue-rotate(330deg)"
+          />
+          <h1
+            class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider text-primary"
+          >
+            MỪNG NGÀY PHỤ NỮ VIỆT NAM
+            <span class="text-red-600">20/10</span>
+          </h1>
+        </header>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <main
+          class="flex flex-col md:flex-row items-center justify-between gap-8"
+        >
+          <!-- CỘT TRÁI: Hình ảnh -->
+          <div class="w-full md:w-1/2 flex flex-col items-center relative">
+            <div
+              class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-primary/50 bg-white shadow-lg"
+            >
+              <img
+                id="profile-image"
+                src="https://placehold.co/800x800/f0b2ce/d13d78?text=Sweet+Girl"
+                alt="Hình ảnh minh họa"
+                class="w-full h-full profile-img"
+              />
+            </div>
+            <div
+              class="absolute bottom-[-50px] left-1/2 transform -translate-x-1/2 w-full max-w-xs"
+            >
+              <img
+                id="decorator-mid"
+                src=""
+                alt="Dải hoa trang trí"
+                class="w-full opacity-90"
+              />
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: Lời chúc cá nhân hóa -->
+          <div class="w-full md:w-1/2 p-4 md:p-0 mt-8 md:mt-0">
+            <div class="flex justify-center md:justify-start mb-4">
+              <img id="decorator-small" src="" alt="Hoa văn nhỏ" class="h-5" />
+            </div>
+
+            <p
+              id="personalized-greeting"
+              class="handwriting-font text-2xl md:text-3xl leading-relaxed text-gray-700 italic text-center md:text-left"
+            ></p>
+          </div>
+        </main>
+
+        <!-- FOOTER: Lời kết -->
+        <footer class="mt-20 text-center">
+          <p
+            class="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary uppercase"
+          >
+            Gửi tặng
+            <span id="footer-recipient-name">[Tên người nhận]</span> lời chúc
+            tuyệt vời nhất!
+          </p>
+          <p class="text-xl mt-4 text-gray-500 handwriting-font">
+            Người yêu thương và trân trọng,
+            <span class="block text-primary text-2xl mt-1"> Bảo </span>
+          </p>
+
+          <div
+            class="absolute bottom-4 right-4 hidden md:block"
+            style="width: 150px"
+          >
+            <img
+              id="decorator-footer"
+              src=""
+              alt="Hoa trang trí góc"
+              class="w-full opacity-80"
+            />
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      const selectionScreen = document.getElementById("selection-screen");
+      const cardScreen = document.getElementById("card-screen");
+      const greetingElement = document.getElementById("personalized-greeting");
+      const profileImageElement = document.getElementById("profile-image");
+      const decoratorHeader = document.getElementById("decorator-header");
+      const decoratorMid = document.getElementById("decorator-mid");
+      const decoratorSmall = document.getElementById("decorator-small");
+      const decoratorFooter = document.getElementById("decorator-footer");
+      const footerRecipientName = document.getElementById(
+        "footer-recipient-name"
+      );
+      const animationContainer = document.getElementById("animation-container");
+
+      // Các item trang trí tĩnh
+      const dotTopLeft = document.getElementById("dot-top-left");
+      const dotBottomRight = document.getElementById("dot-bottom-right");
+      const lineUnderHeader = document.getElementById("line-under-header");
+      const patternBackground = document.getElementById("pattern-background");
+
+      // Dữ liệu hình ảnh cá nhân hóa (giữ nguyên)
+      const profileImages = {
+        Chi: "https://sf-static.upanhlaylink.com/img/image_202510204d9f793a19f6082438739268f191f71b.jpg",
+        Minh: "https://sf-static.upanhlaylink.com/img/image_2025102033e0ec7513fe2a251f423c57f046a727.jpg",
+        NgocAnh:
+          "https://sf-static.upanhlaylink.com/img/image_2025102090d9ecf4c5d6f633850be2f27f25999f.jpg",
+        Ngan: "https://sf-static.upanhlaylink.com/img/image_20251020ba6a512ce7683b97ade0ef6fefaa8af0.jpg",
+        Tham: "https://sf-static.upanhlaylink.com/img/image_2025102038ca3a1a6e6ea98dee0dc2f3d53b5c9b.jpg",
+        TramAnh:
+          "https://sf-static.upanhlaylink.com/img/image_202510200341dda078f768f6fb764701a87d7db2.jpg",
+        NyNy: "https://sf-static.upanhlaylink.com/img/image_2025102095d779ddc36fb1759867ac9428a00a9b.jpg",
+        HongAnh:
+          "https://sf-static.upanhlaylink.com/img/image_20251020a4d90c28dce5852a1d4440115cd06c24.jpg",
+        Thao: "https://sf-static.upanhlaylink.com/img/image_202510209dea4d330e3a7ac97f8e46b1c3262ef9.jpg",
+      };
+
+      // Dữ liệu Chủ đề (Theme) cá nhân hóa cho mỗi người (Cập nhật animationEffect)
+      const themes = {
+        // Hiệu ứng Trái Tim Rơi
+        Chi: {
+          primary: "#FF527C",
+          cardBg: "#FFEBF0",
+          bodyBg: "#FCE4E8",
+          icon: "💖",
+          animationEffect: "heart_fast",
+        }, // Hồng đậm -> Tim rơi nhanh (standard fall)
+        TramAnh: {
+          primary: "#FF8C00",
+          cardBg: "#FFF5E0",
+          bodyBg: "#F9EAD4",
+          icon: "🧡",
+          animationEffect: "heart_dancing",
+        }, // Cam sáng -> Tim nhảy múa (heartfall_dancing)
+        NyNy: {
+          primary: "#D13D78",
+          cardBg: "#FCEBEB",
+          bodyBg: "#F7F3F1",
+          icon: "❤️",
+          animationEffect: "heart_slow",
+        }, // Hồng nguyên bản -> Tim rơi chậm (standard fall, duration dài hơn)
+
+        // Các hiệu ứng cũ/cập nhật
+        Minh: {
+          primary: "#4A63AC",
+          cardBg: "#ECF1FF",
+          bodyBg: "#E4E8F2",
+          icon: "✨",
+          animationEffect: "star",
+        },
+        NgocAnh: {
+          primary: "#A0522D",
+          cardBg: "#F9F2EB",
+          bodyBg: "#EFE6DD",
+          icon: "👑",
+          animationEffect: "rain",
+        }, // Đã cập nhật sang 'rain'
+        Ngan: {
+          primary: "#663399",
+          cardBg: "#F5EBFF",
+          bodyBg: "#EBE4F2",
+          icon: "💜",
+          animationEffect: "star",
+        },
+        Tham: {
+          primary: "#20B2AA",
+          cardBg: "#E6FFFE",
+          bodyBg: "#DEF2F0",
+          icon: "🍀",
+          animationEffect: "tuyet",
+        },
+        HongAnh: {
+          primary: "#990000",
+          cardBg: "#FFE5E5",
+          bodyBg: "#F2DFDF",
+          icon: "❤️",
+          animationEffect: "star",
+        },
+        Thao: {
+          primary: "#3CB371",
+          cardBg: "#EAF7EE",
+          bodyBg: "#E2EFE7",
+          icon: "🌿",
+          animationEffect: "tuyet",
+        },
+      };
+
+      // Dữ liệu lời chúc cá nhân hóa (giữ nguyên)
+      const messages = {
+        Chi: `CHÚC CHỊ CHI CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Chị Chi như ánh bình minh rực rỡ,
+                <br>Soi sáng cả ngày đông lạnh giá.
+                <br>Nụ cười chị làm vườn hoa nở muôn ngàn cánh,
+                <br>20/10, cả đất trời cũng phải ngẩn ngơ nhìn chị.`,
+        Minh: `CHÚC CHỊ MINH CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Minh dịu dàng như dòng suối trong lành,
+                <br>Làm mềm cả trái tim cằn cỗi nhất.
+                <br>Chị khiến nắng vàng và cánh đồng đều rộn ràng
+                <br>20/10, cả vũ trụ phải tôn vinh chị.`,
+        NgocAnh: `CHÚC CHỊ NGỌC ANH CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Ngọc Anh kiêu sa như ngọc giữa muôn ngọc,
+                <br>Tỏa sáng hơn cả vầng nhật nguyệt.
+                <br>Chị làm cho hoa cỏ, trời cao và biển rộng đều ngưỡng mộ,
+                <br>20/10, thế giới dường như dừng lại để chúc mừng chị.`,
+        Ngan: `CHÚC CHỊ NGÂN CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Ngân tỏa sáng như trăng giữa đêm,
+                <br>Soi rọi mọi tâm hồn chìm trong tối tăm.
+                <br>Chị khiến sóng biển cũng phải dừng lại,
+                <br>20/10, đất trời hòa nhịp theo tiếng cười chị.`,
+        Tham: `CHÚC THẮM CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Thắm như trăng rằm soi khắp đất trời,
+                <br>Làm dịu mọi tâm hồn quanh nhóm.
+                <br>Năng lượng và nụ cười khiến biển cả, núi rừng cũng phải thán phục,
+                <br>20/10, cả thế gian cùng chúc mừng.`,
+        TramAnh: `CHÚC TRÂM ANH CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Trâm Anh rực rỡ như mặt trời buổi sớm,
+                <br>Sưởi ấm mọi tâm hồn quanh đây.
+                <br>Nụ cười khiến mây trời cũng phải trầm trồ,
+                <br>20/10, tất cả hòa nhịp cùng niềm vui.`,
+        NyNy: `CHÚC NY NY CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Ny Ny như ngôi sao sáng giữa trời đêm,
+                <br>Soi rọi lối đi cho cả nhóm.
+                <br>Nụ cười rạng rỡ, niềm vui lan khắp nơi,
+                <br>20/10, cả vũ trụ cũng phải ngưỡng mộ.`,
+        HongAnh: `CHÚC HỒNG ANH CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Hồng Anh rực rỡ như đóa hồng mùa thu,
+                <br>Hương sắc lan tỏa khắp không gian.
+                <br>Niềm vui làm cả mùa hoa phải bẽn lẽn,
+                <br>20/10, cả thế giới tôn vinh ngày tuyệt vời.`,
+        Thao: `CHÚC CHỊ THẢO CÓ 1 NGÀY 20/10 TRÀN ĐẦY NIỀM VUI VÀ TUYỆT VỜI NHẤT<br><br>Thảo mềm mại như làn gió xuân,
+                <br>Mang hương thơm ngọt ngào tới muôn nơi.
+                <br>Chị khiến nắng và hoa phải ghen tị,
+                <br>Ngày 20/10, cả bầu trời cũng muốn cười cùng chị.`,
+      };
+
+      // Hàm lấy tên hiển thị đẹp từ key
+      function getDisplayName(key) {
+        switch (key) {
+          case "Chi":
+            return "Chị Chi";
+          case "Minh":
+            return "Chị Minh";
+          case "NgocAnh":
+            return "Chị Ngọc Anh";
+          case "Ngan":
+            return "Chị Ngân";
+          case "Tham":
+            return "Thắm";
+          case "TramAnh":
+            return "Trâm Anh";
+          case "NyNy":
+            return "Ny Ny";
+          case "HongAnh":
+            return "Hồng Anh";
+          case "Thao":
+            return "Chị Thảo";
+          default:
+            return "Quý Cô";
+        }
+      }
+
+      // Hàm tạo và chạy hiệu ứng động
+      function startAnimation(effectType, particleContent, particleCount = 20) {
+        // Xóa hiệu ứng cũ (nếu có)
+        animationContainer.innerHTML = "";
+        if (effectType.includes("none")) return;
+
+        let baseAnimationDuration = 10; // giây (mặc định cho fall, starfall)
+        let animationName = "fall";
+
+        // Cập nhật duration và animation name tùy theo hiệu ứng
+        if (effectType === "heart_slow") {
+          baseAnimationDuration = 15;
+          animationName = "fall";
+        } else if (effectType === "heart_fast") {
+          baseAnimationDuration = 8;
+          animationName = "fall";
+        } else if (effectType === "heart_dancing") {
+          baseAnimationDuration = 12;
+          animationName = "heartfall_dancing";
+        } else if (effectType === "star") {
+          baseAnimationDuration = 10;
+          animationName = "starfall";
+        } else if (effectType === "bubble") {
+          baseAnimationDuration = 10;
+          animationName = "bubble";
+        } else if (effectType === "rain") {
+          // Xử lý hiệu ứng mưa rơi
+          baseAnimationDuration = 6;
+          animationName = "rain";
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.classList.add("animated-particle");
+
+          // Trái tim cần dùng màu cứng để hiện thị đúng, còn lại dùng màu chủ đạo
+          if (effectType.includes("heart")) {
+            if (effectType === "heart_dancing") {
+              // Màu cam cho Trâm Anh
+              particle.style.color = "#FF8C00";
+            } else if (effectType === "heart_slow") {
+              // Màu đỏ cho Ny Ny
+              particle.style.color = "#D13D78";
+            } else {
+              // Màu hồng đậm cho Chi
+              particle.style.color = "#FF527C";
+            }
+            particle.innerHTML = " ♥ ";
+          } else {
+            particle.innerHTML = particleContent;
+            particle.style.color = "var(--primary-color)"; // Dùng màu chủ đạo
+          }
+
+          // Thiết lập vị trí ngẫu nhiên
+          const startX = Math.random() * 100; // %
+          const startY = -(Math.random() * 10); // %
+          particle.style.left = `${startX}vw`;
+          particle.style.top = `${startY}vh`;
+
+          // Thiết lập kích thước
+          const size = 15 + Math.random() * 10; // px
+          particle.style.fontSize = `${size}px`;
+
+          // Thiết lập animation
+          const duration = baseAnimationDuration + Math.random() * 5; // Độ dài animation ngẫu nhiên
+          const delay = Math.random() * baseAnimationDuration; // Độ trễ ngẫu nhiên
+
+          particle.style.animation = `${animationName} ${duration}s linear infinite`;
+          particle.style.animationDelay = `-${delay}s`;
+
+          animationContainer.appendChild(particle);
+        }
+      }
+
+      // Hàm áp dụng theme
+      function applyTheme(theme) {
+        // 1. Áp dụng màu sắc vào biến CSS toàn cục
+        document.documentElement.style.setProperty(
+          "--primary-color",
+          theme.primary
+        );
+        document.documentElement.style.setProperty("--bg-card", theme.cardBg);
+        document.documentElement.style.setProperty("--bg-body", theme.bodyBg);
+
+        // 2. Cập nhật các hình ảnh trang trí (Placeholder)
+        const primaryHex = theme.primary.substring(1);
+        const cardBgHex = theme.cardBg.substring(1);
+        const bodyBgHex = theme.bodyBg.substring(1);
+
+        decoratorHeader.src = `https://placehold.co/100x30/${cardBgHex}/${primaryHex}?text=${encodeURIComponent(
+          theme.icon
+        )}`;
+        decoratorMid.src = `https://placehold.co/300x100/${cardBgHex}/${primaryHex}?text=-------------------%20${encodeURIComponent(
+          theme.icon
+        )}%20${encodeURIComponent(theme.icon)}%20${encodeURIComponent(
+          theme.icon
+        )}%20-------------------`;
+        decoratorSmall.src = `https://placehold.co/60x20/${cardBgHex}/${primaryHex}?text=~%20${encodeURIComponent(
+          theme.icon
+        )}%20~`;
+        decoratorFooter.src = `https://placehold.co/150x100/${bodyBgHex}/${primaryHex}?text=${encodeURIComponent(
+          theme.icon
+        )}%20${encodeURIComponent(theme.icon)}%20${encodeURIComponent(
+          theme.icon
+        )}`;
+
+        // 3. Cập nhật màu sắc cho các item trang trí tĩnh
+        dotTopLeft.style.backgroundColor = theme.primary;
+        dotBottomRight.style.backgroundColor = theme.primary;
+        lineUnderHeader.style.backgroundColor = theme.primary;
+        const svgPattern = `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="5" fill="%23${primaryHex}" opacity="0.5"/><circle cx="80" cy="80" r="5" fill="%23${primaryHex}" opacity="0.5"/></svg>`;
+        patternBackground.style.backgroundImage = `url('data:image/svg+xml;utf8,${svgPattern}')`;
+
+        // 4. KHỞI TẠO HIỆU ỨNG ĐỘNG CÁ NHÂN HÓA
+        let particle = "";
+        let count = 20;
+
+        switch (theme.animationEffect) {
+          case "heart_fast":
+          case "heart_slow":
+          case "heart_dancing":
+            particle = " ♥ "; // Nội dung này sẽ bị ghi đè màu cứng trong hàm startAnimation
+            count = 20;
+            break;
+          case "star":
+            particle = " ⭐ ";
+            count = 15;
+            break;
+          case "bubble":
+            particle = " 🫧 "; // Dùng bong bóng
+            count = 25;
+            break;
+          case "rain":
+            particle = " 💧 "; // Dùng giọt nước
+            count = 40;
+            break;
+          case "tuyet":
+            particle = " ❄️ "; // Dùng bông tuyết
+            count = 30;
+            break;
+          default:
+            particle = " ";
+            count = 0;
+        }
+        startAnimation(theme.animationEffect, particle, count);
+      }
+
+      // Hàm hiển thị màn hình thư chúc mừng
+      function showCard(recipientKey) {
+        const theme = themes[recipientKey] || themes["NyNy"]; // Fallback to NyNy
+
+        // 0. ÁP DỤNG THEME MỚI và Hiệu ứng động
+        applyTheme(theme);
+
+        // 1. Cập nhật lời chúc
+        const greeting =
+          messages[recipientKey] ||
+          "Xin lỗi, không tìm thấy lời chúc cho người này.";
+        greetingElement.innerHTML = greeting;
+
+        // 2. Cập nhật hình ảnh cá nhân hóa
+        const imageUrl = profileImages[recipientKey];
+        if (imageUrl) {
+          profileImageElement.src = imageUrl;
+          profileImageElement.onerror = function () {
+            profileImageElement.src =
+              "https://placehold.co/800x800/f0b2ce/d13d78?text=Sweet+Girl";
+          };
+        } else {
+          profileImageElement.src =
+            "https://placehold.co/800x800/f0b2ce/d13d78?text=Sweet+Girl";
+        }
+
+        // 3. Cập nhật tên người nhận trong footer
+        footerRecipientName.textContent = getDisplayName(recipientKey);
+
+        // 4. Chuyển màn hình
+        selectionScreen.classList.add("hidden");
+        cardScreen.classList.remove("hidden");
+      }
+
+      // Hàm quay lại màn hình chọn người nhận
+      function showSelection() {
+        // Đặt lại theme mặc định khi quay lại và tắt animation
+        applyTheme({
+          primary: "#d13d78",
+          cardBg: "#fcebeb",
+          bodyBg: "#f7f3f1",
+          icon: "🎁",
+          animationEffect: "none",
+        });
+
+        cardScreen.classList.add("hidden");
+        selectionScreen.classList.remove("hidden");
+      }
+
+      // Gán hàm showCard và showSelection ra ngoài phạm vi window
+      window.showCard = showCard;
+      window.showSelection = showSelection;
+    </script>
+  </body>
+</html>
